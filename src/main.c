@@ -17,7 +17,14 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include "xgpio.h"
+#include "xscutimer.h"
+#include "xscugic.h"
+#include "xil_exception.h"
 #include "xtime_l.h"
+
+#include <stdio.h>
+#include "xil_printf.h"
+#include "ff.h"
 
 
 #define GPIO_BASE XPAR_PMODCAN_0_AXI_LITE_GPIO_BASEADDR
@@ -80,14 +87,14 @@ XUartPs Uart;
  * horizontal X/Y position instead of attempting unstable 3D positioning.
  */
 #define A1_X   0.0f
-#define A1_Y   47.0f
+#define A1_Y   48.0f
 #define A1_Z   5.0f
 
-#define A2_X   26.0f
+#define A2_X   25.0f
 #define A2_Y   0.0f
 #define A2_Z   5.0f
 
-#define A3_X  -23.0f
+#define A3_X  -26.0f
 #define A3_Y   0.0f
 #define A3_Z   5.0f
 
@@ -127,6 +134,51 @@ static int tracking_next[3] = {0, 0, 0};
 #define STOP_RADIUS_CM     150.0f   /* 121.92 cm */
 
 XGpio UwbResetGpio;
+
+/* Enum values are what get written to the log: 0=CENTER, 1=LEFT, 2=RIGHT. */
+typedef enum { USER_CENTER, USER_LEFT, USER_RIGHT } UserSide;
+
+/* Written by main (uwbCheck), read by the balance ISR -> must be volatile. */
+static volatile UserSide user_side     = USER_CENTER;  /* debounced/confirmed */
+static volatile UserSide raw_user_side = USER_CENTER;  /* single-cycle reading */
+static volatile bool     tag_pos_valid = false;
+
+/* The side only changes after this many identical raw readings in a row. */
+#define SIDE_CONFIRM_COUNT 3
+
+static UserSide candidate_side  = USER_CENTER;
+static int      candidate_count = 0;
+static UserSide confirmed_side  = USER_CENTER;
+
+static void reset_side_debounce(void)
+{
+	candidate_side  = USER_CENTER;
+	candidate_count = 0;
+	confirmed_side  = USER_CENTER;
+	user_side       = USER_CENTER;
+	raw_user_side   = USER_CENTER;
+	tag_pos_valid   = false;
+}
+
+/* Only commit a new side after SIDE_CONFIRM_COUNT identical raw readings in a row. */
+static UserSide debounce_side(UserSide raw)
+{
+	if (raw == candidate_side) {
+		if (candidate_count < SIDE_CONFIRM_COUNT) {
+			candidate_count++;
+		}
+	} else {
+		candidate_side  = raw;
+		candidate_count = 1;
+	}
+
+	if (candidate_count >= SIDE_CONFIRM_COUNT) {
+		confirmed_side = candidate_side;
+	}
+	return confirmed_side;
+}
+
+
 
 int reset_all_uwb_modules(void)
 {
@@ -184,6 +236,13 @@ typedef struct {
 } Point3D;
 
 static bool position_filter_valid = false;
+
+/* Latest solver results, saved for the UWB log (written by print_tag_position,
+ * read by log_uwb_cycle; both run in main, so no ISR sharing). */
+static float dbg_c[3]  = {0.0f, 0.0f, 0.0f};   /* offset-corrected distances */
+static float dbg_raw_x = 0.0f, dbg_raw_y = 0.0f; /* solver output, before alpha-beta */
+static float dbg_x     = 0.0f, dbg_y     = 0.0f; /* after alpha-beta filter */
+static int   dbg_valid = 0;                      /* 1 if the position was solved this cycle */
 static Point3D filtered_position = {0.0f, 0.0f, 0.0f};
 static Point3D position_velocity = {0.0f, 0.0f, 0.0f};
 
@@ -211,13 +270,13 @@ static void uwb_send_cmd(u32 uart_base, const char *label, const char *cmd)
 
 	while (*cmd != '\0') {
 		uwb_send_byte(uart_base, (u8)*cmd++);
-		usleep(1000);
+		//usleep(1000);
 	}
 
 	uwb_send_byte(uart_base, '\r');
-	usleep(1000);
+	//usleep(1000);
 	uwb_send_byte(uart_base, '\n');
-	usleep(1000);
+	//usleep(1000);
 }
 
 static void uwb_read_for_ms(u32 uart_base, int ms)
@@ -711,27 +770,35 @@ static bool print_tag_position(int d1, int d2, int d3)
 		xil_printf("[TAG POSITION] Invalid corrected distance\r\n");
 		return false;
 	}
-
+	/*
 	xil_printf("[CAL DIST] A1="); print_cm_1dp(c1);
 	xil_printf(" A2="); print_cm_1dp(c2);
 	xil_printf(" A3="); print_cm_1dp(c3);
 	xil_printf(" cm\r\n");
-
+	*/
 	distances[0] = c1;
 	distances[1] = c2;
 	distances[2] = c3;
+	dbg_c[0] = c1;
+	dbg_c[1] = c2;
+	dbg_c[2] = c3;
 
 	if (solve_position_weighted_nls(distances, &tag_pos) != 0) {
 		xil_printf("[TAG POSITION] ERROR: weighted nonlinear solve failed\r\n");
 		return false;
 	}
-
+	/*
 	xil_printf("[SOLVER RAW] X=%d cm, Y=%d cm\r\n",
 			(int)tag_pos.x, (int)tag_pos.y);
-
+	*/
+	dbg_raw_x = tag_pos.x;
+	dbg_raw_y = tag_pos.y;
 	(void)filter_position(&tag_pos, &filtered_tag_pos);
+	dbg_x = filtered_tag_pos.x;
+	dbg_y = filtered_tag_pos.y;
+	dbg_valid = 1;
 	tag_pos = filtered_tag_pos;
-
+	/*
 	xil_printf("[TAG POSITION] X=%d cm, Y=%d cm, Z=%d cm\r\n",
 			(int)tag_pos.x, (int)tag_pos.y, (int)tag_pos.z);
 
@@ -753,15 +820,34 @@ static bool print_tag_position(int d1, int d2, int d3)
 
 	xil_printf("[HEIGHT] Z is fixed at %d cm for 2D positioning\r\n",
 			(int)CAL_TAG_Z_CM);
+	*/
 
+	/* Raw single-cycle classification, then debounce: the confirmed side only
+	 * changes after SIDE_CONFIRM_COUNT identical raw readings in a row.
+	 * Invalid cycles return above and never count as a vote. */
+	{
+		UserSide raw_side;
+
+		if (tag_pos.x > 60.0f) {
+			raw_side = USER_RIGHT;      /* Tag is to the RIGHT */
+		} else if (tag_pos.x < -60.0f) {
+			raw_side = USER_LEFT;       /* Tag is to the LEFT */
+		} else {
+			raw_side = USER_CENTER;     /* Tag is CENTERED */
+		}
+
+		raw_user_side = raw_side;
+		user_side = debounce_side(raw_side);
+	}
+	tag_pos_valid = true;
 	bool inside = isWithinStopRadius(tag_pos);
-
+	/*
 	if (inside) {
 		xil_printf("[UWB] Tag is within %d cm circle\r\n", (int)STOP_RADIUS_CM);
 	} else {
 		xil_printf("[UWB] Tag is outside %d cm circle\r\n", (int)STOP_RADIUS_CM);
 	}
-
+	*/
 	return inside;
 }
 
@@ -786,6 +872,198 @@ void UART_Init(void)
 	XUartPs_SetBaudRate(&Uart, 115200);
 }
 
+
+
+/* 4096 bytes per buffer: holds ~2 s of samples so the buffers survive the
+ * ~0.65 s blocking UWB ranging cycle in the main loop without dropping. */
+#define BUFFER_SIZE 4096
+#define LOG_LINE_HEADROOM 128   /* max bytes one log line can use */
+
+static FATFS fatfs;
+static FIL fil;
+static char double_buffer[2][BUFFER_SIZE];
+static volatile int active_buf = 0;         // Buffer currently owned by the ISR (0 or 1)
+static volatile int buf_offset = 0;         // Current write index in active_buf
+static volatile int buf_ready_to_flush = -1; // -1 = none, 0 or 1 = ready for main()
+static volatile int flush_len = 0;          // Exact byte count to write
+
+// INITIALIZE LOG
+int init_continuous_logger(const char* filename) {
+    FRESULT res;
+
+    // MOUNT
+    res = f_mount(&fatfs, "0:/", 1);
+    if (res != FR_OK) {
+        xil_printf("ERROR: f_mount failed (%d)\r\n", res);
+        return -1;
+    }
+
+    // OPEN OR CREATE
+    res = f_open(&fil, filename, FA_OPEN_ALWAYS | FA_WRITE);
+    if (res != FR_OK) {
+        xil_printf("ERROR: f_open failed (%d)\r\n", res);
+        return -1;
+    }
+
+    // MOVE CURSOR FOR APPEND
+    res = f_lseek(&fil, f_size(&fil));
+    if (res != FR_OK) {
+        xil_printf("ERROR: f_lseek failed (%d)\r\n", res);
+        return -1;
+    }
+
+    return 0;
+}
+
+/* Columns: timestamp accel_pitch filtered_pitch*1024 velocity speed
+ *          confirmed_side raw_side
+ * side: -1 = no UWB fix yet, 0 = CENTER, 1 = LEFT, 2 = RIGHT */
+void isr_log_values(int64_t c1, int c2, int c3, int c4, int c5, int c6, int c7) {
+	// Check if the current buffer is nearly full
+	if (buf_offset >= (BUFFER_SIZE - LOG_LINE_HEADROOM)) {
+		// Only swap if main() has finished writing the previous buffer
+		if (buf_ready_to_flush == -1) {
+			flush_len = buf_offset;
+			buf_ready_to_flush = active_buf; // Hand off full buffer to main()
+			active_buf ^= 1;                 // Switch ISR to the other buffer (0 <-> 1)
+			buf_offset = 0;
+		} else {
+			// SD card stalled; drop sample to protect ISR timing
+			return;
+		}
+	}
+
+	// Format text into the active RAM buffer
+	buf_offset += sprintf(&double_buffer[active_buf][buf_offset],
+						  "%lld %d %d %d %d %d %d\r\n", c1, c2, c3, c4, c5, c6, c7);
+}
+
+void main_process_sd_logger(void) {
+    int target_buf = buf_ready_to_flush;
+
+    if (target_buf != -1) {
+        UINT bytes_written;
+
+        // Safely write and sync the completed buffer outside the ISR
+        f_write(&fil, double_buffer[target_buf], flush_len, &bytes_written);
+        f_sync(&fil);
+
+        // Mark buffer free so the ISR can swap back to it later
+        buf_ready_to_flush = -1;
+    }
+}
+
+
+
+
+/* ---- Separate UWB log: one line per ranging cycle (~0.65 s) ----
+ * Written from main only (never the ISR), so it can use sprintf/f_write freely.
+ * Columns:
+ *   timestamp  valid  d1 d2 d3  f1 f2 f3  c1 c2 c3  rawx rawy  x y  inside  raw_side side
+ * timestamp: same XTime counter as the balance log, so the two files line up.
+ * valid:     1 = position solved this cycle, 0 = a reading was missing (coords are 0)
+ * d1..d3:    raw distances from the anchors in cm (-1 = no reply)
+ * f1..f3:    3-sample rolling median of d1..d3 (cm, -1 if invalid)
+ * c1..c3:    median + calibration offset, in tenths of cm (what the solver used)
+ * rawx rawy: solver output before the alpha-beta filter, tenths of cm
+ * x y:       filtered position, tenths of cm
+ * inside:    1 = inside the stop circle
+ * raw_side / side: 0=CENTER 1=LEFT 2=RIGHT (single reading / debounced)
+ */
+static FIL uwb_fil;
+static bool uwb_log_ok = false;
+
+static int to_tenths(float v)
+{
+	return (int)(v * 10.0f + (v >= 0.0f ? 0.5f : -0.5f));
+}
+
+int init_uwb_logger(const char *filename)
+{
+	FRESULT res;
+	UINT bw;
+	static const char header[] =
+			"# ts valid d1 d2 d3 f1 f2 f3 c1 c2 c3 rawx rawy x y inside raw_side side\r\n";
+
+	res = f_open(&uwb_fil, filename, FA_OPEN_ALWAYS | FA_WRITE);
+	if (res != FR_OK) {
+		xil_printf("ERROR: UWB log f_open failed (%d)\r\n", res);
+		return -1;
+	}
+	res = f_lseek(&uwb_fil, f_size(&uwb_fil));
+	if (res != FR_OK) {
+		xil_printf("ERROR: UWB log f_lseek failed (%d)\r\n", res);
+		return -1;
+	}
+	if (f_size(&uwb_fil) == 0) {
+		f_write(&uwb_fil, header, sizeof(header) - 1, &bw);
+		f_sync(&uwb_fil);
+	}
+	uwb_log_ok = true;
+	return 0;
+}
+
+static void log_uwb_cycle(int d1, int d2, int d3,
+		int f1, int f2, int f3, bool inside)
+{
+	char line[256];
+	UINT bw;
+	XTime ts;
+	int n;
+
+	if (!uwb_log_ok) {
+		return;
+	}
+
+	XTime_GetTime(&ts);
+
+	n = sprintf(line,
+			"%lld %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d\r\n",
+			(long long)ts, dbg_valid,
+			d1, d2, d3,
+			f1, f2, f3,
+			dbg_valid ? to_tenths(dbg_c[0]) : 0,
+			dbg_valid ? to_tenths(dbg_c[1]) : 0,
+			dbg_valid ? to_tenths(dbg_c[2]) : 0,
+			dbg_valid ? to_tenths(dbg_raw_x) : 0,
+			dbg_valid ? to_tenths(dbg_raw_y) : 0,
+			dbg_valid ? to_tenths(dbg_x) : 0,
+			dbg_valid ? to_tenths(dbg_y) : 0,
+			inside ? 1 : 0,
+			tag_pos_valid ? (int)raw_user_side : -1,
+			tag_pos_valid ? (int)user_side : -1);
+
+	f_write(&uwb_fil, line, (UINT)n, &bw);
+	f_sync(&uwb_fil);
+}
+
+static float filtered_pitch = 0;
+static const float alpha = 0.95;
+
+/*
+ * Motor 142 send positive speed to go forward
+ * Motor 141 send negative speed to go forward
+ *
+ */
+
+/*
+void turnTest(CAN_Message *motor141, CAN_Message *motor142)
+{
+	xil_printf("Turn left test: 141=%d 142=%d for %d s\r\n",
+			TURN_TEST_SPEED_141_LEFT, TURN_TEST_SPEED_142_LEFT, TURN_TEST_SECONDS);
+
+	CAN_SendVelocityFast(motor141, TURN_SPEED_BACK);
+	CAN_SendVelocityFast(motor142, TURN_SPEED_LOWER_BACK);
+
+	usleep(500000);
+
+
+	CAN_SendVelocityFast(motor141, 0);
+	CAN_SendVelocityFast(motor142, 0);
+	xil_printf("Turn test done, motors stopped\r\n");
+}
+*/
+#define BALANCE_PERIOD_MS 25   /* balance runs every 100 ms */
 
 void CAN_ReadReg_Fixed(PmodCAN *InstancePtr,
 		u8 reg,
@@ -897,7 +1175,7 @@ void BuildSpeedCommand(u8 *data, int32_t speed_centidps)
 void CAN_SendVelocityFast(CAN_Message *message, int32_t speed_centidps)
 {
 	if (!CAN_WaitTxReady()) {
-		xil_printf("WARNING: CAN TX buffer busy, sending anyway\r\n");
+		/* TX busy: send anyway (no printing inside ISR) */
 	}
 
 	BuildSpeedCommand(message->data, speed_centidps);
@@ -930,10 +1208,10 @@ int PID_ReadVelocity(int32_t *velocity)
 	xil_printf("Ki: %u\r\n", Xil_In32(PID_DEBUG_KI) & 0xFFF);
 	*/
 	if (new_velocity != 1) {
-		xil_printf("Velocity flag has not been raised\n");
+		/* no printing inside ISR */
 		*velocity = (int32_t)Xil_In32(PID_VELOCITY);
 
-		xil_printf("Velocity from PID controller: %d\n",velocity);
+		/* no printing inside ISR */
 		Xil_Out32(PID_BASE  + 0x08, 0x0);   // readyToRead = 0
 		return 0;   // No new velocity, don't send CAN
 	}
@@ -943,7 +1221,7 @@ int PID_ReadVelocity(int32_t *velocity)
 }
 
 
-int ClampAndCheckVelocity(int32_t velocity_dps, int32_t *speed_centidps)
+int ClampAndCheckVelocity(int32_t velocity_dps, float *speed_centidps)
 {
 	/*
 	if (fabsf(velocity_dps) > MAX_DPS) {
@@ -951,7 +1229,7 @@ int ClampAndCheckVelocity(int32_t velocity_dps, int32_t *speed_centidps)
 		return 0;
 	}
 	 */
-	*speed_centidps = (int32_t)(velocity_dps);
+	*speed_centidps = velocity_dps/1024;
 	return 1;
 }
 
@@ -962,6 +1240,31 @@ uint64_t get_timestamp_ns(void)
 	return (tsf * 1000000000ULL) / COUNTS_PER_SECOND;
 }
 
+#define TURN_SPEED          150000
+#define TURN_SPEED_LOWER     20000
+#define TURN_DURATION_US     25000
+
+static volatile bool    turning = false;
+static volatile int32_t turn_cmd_141 = 0;
+static volatile int32_t turn_cmd_142 = 0;
+
+void turnTowardUser(UserSide side)
+{
+	if (side == USER_LEFT) {
+		turn_cmd_141 = -TURN_SPEED;
+		turn_cmd_142 = -TURN_SPEED_LOWER;
+	} else if (side == USER_RIGHT) {
+		turn_cmd_141 =  TURN_SPEED_LOWER;
+		turn_cmd_142 =  TURN_SPEED;
+	} else {
+		return;
+	}
+
+	turning = true;
+	usleep(TURN_DURATION_US);
+	turning = false;
+}
+
 void balanceCheck(
 		XIicPs *Iic,
 		int16_t accel[3],
@@ -969,25 +1272,38 @@ void balanceCheck(
 		int16_t ax_off,
 		int16_t ay_off,
 		int16_t az_off,
+		int16_t gx_off,
+		int16_t gy_off,
+		int16_t gz_off,
 		CAN_Message *motor141,
 		CAN_Message *motor142
 ) {
+
 	ReadSensor(Iic, accel, gyro);
 
 	int ax = accel[0] - ax_off;
 	int ay = accel[1] - ay_off;
 	int az = accel[2] - az_off;
+	int gx = gyro[0] - gx_off;
+	int gy = gyro[1] - gy_off;
+	int gz = gyro[2] - gz_off;
 
 	/*
 	 * Accel pitch formula is currently set, so that going towards the nose of the robot is positive.
 	 * Going opposite direction of the nose of the robot is negative.
 	 */
-	float accel_pitch = -atan2f(
-			(float)ax,
-			sqrtf((float)ay * ay + (float)az * az)
-	) * DEG_PER_RAD;
+	float accel_pitch = -atan2f(ax, sqrtf(ay * ay + az * az)) * DEG_PER_RAD;
+	filtered_pitch = alpha * (filtered_pitch + gy/131 * BALANCE_PERIOD_MS / 1000.0)
+			+ (1.0 - alpha) * accel_pitch;
 
-	PID_WriteAngle(accel_pitch);
+	// IF TURNING
+	if (turning) {
+			/* Raw hardcoded turn speeds replace the balance output. */
+			CAN_SendVelocityFast(motor141, turn_cmd_141);
+			CAN_SendVelocityFast(motor142, turn_cmd_142);
+			return;
+	}
+	PID_WriteAngle(filtered_pitch * 1024);
 	XTime now;
 	XTime_GetTime(&now);
 	Xil_Out32(PID_TIME, (u32)now);
@@ -995,24 +1311,35 @@ void balanceCheck(
 	int32_t velocity = 0;
 
 	if (PID_ReadVelocity(&velocity)) {
-		int32_t speed_centidps = 0;
+		float speed_centidps = 0;
 
 		if (ClampAndCheckVelocity(velocity, &speed_centidps)) {
-			int32_t speed_inverted =
-					(int32_t)(0u - (uint32_t)speed_centidps);
-			xil_printf("Motor 141 speed is: %d\n", speed_centidps);
-			xil_printf("Motor 142 speed is: %d\n", speed_inverted);
-			//Testing motor 142 to not use inverted speed
+
+			speed_centidps *= (powf(1.5, fabs(filtered_pitch)) - 1); // POWER FUNCTION HERE
+
+			float speed_inverted = 0 - speed_centidps;
+
+//			xil_printf("Motor 141 speed is: %d\n", speed_centidps);
+//			xil_printf("Motor 142 speed is: %d\n", speed_inverted);
+
 			CAN_SendVelocityFast(motor141, speed_centidps);
 			CAN_SendVelocityFast(motor142, speed_inverted);
-			xil_printf(
-					"RAW ax=%d ay=%d az=%d accel_pitch=%d\n",
-					ax, ay, az, (int)accel_pitch
-			);
+
+//			xil_printf(
+//					"RAW ax=%d ay=%d az=%d accel_pitch=%d filtered_accel_pitch=%d\n",
+//					ax, ay, az, (int)accel_pitch, (int)filtered_pitch
+//			);
+
+			/* -1 = no UWB fix yet; otherwise 0=CENTER, 1=LEFT, 2=RIGHT */
+			int uwb_dir     = tag_pos_valid ? (int)user_side     : -1;
+			int uwb_dir_raw = tag_pos_valid ? (int)raw_user_side : -1;
+
+			isr_log_values((int64_t)now, (int)accel_pitch, (int)(filtered_pitch*1024),
+					(int)velocity, (int)speed_centidps, uwb_dir, uwb_dir_raw);
 		}
 	}
 	//sleep(1);
-	usleep(4000);
+	//usleep(4000);
 }
 
 void uwbCheck(CAN_Message *motor141, CAN_Message *motor142)
@@ -1030,18 +1357,20 @@ void uwbCheck(CAN_Message *motor141, CAN_Message *motor142)
 			0x00, 0x00, 0x00, 0x00
 	};
 
-	xil_printf("\r\n========== New Ranging Cycle ==========\r\n");
+	//xil_printf("\r\n========== New Ranging Cycle ==========\r\n");
 
 	d1 = get_distance_from_anchor(UWB1_BASE, "ANCHOR1");
-	usleep(300000);
+	//usleep(300000);
 
 	d2 = get_distance_from_anchor(UWB2_BASE, "ANCHOR2");
-	usleep(300000);
+	//usleep(300000);
 
 	d3 = get_distance_from_anchor(UWB3_BASE, "ANCHOR3");
 
+	/*
 	xil_printf("Summary RAW: A1=%d A2=%d A3=%d\r\n",
 			d1, d2, d3);
+			*/
 
 	/* Filter each anchor independently before calibration correction and
 	 * trilateration. This prevents one bad UWB reading from moving the
@@ -1049,39 +1378,98 @@ void uwbCheck(CAN_Message *motor141, CAN_Message *motor142)
 	f1 = tracking_median_cm(0, d1);
 	f2 = tracking_median_cm(1, d2);
 	f3 = tracking_median_cm(2, d3);
+	dbg_valid = 0;   /* set to 1 by print_tag_position if it solves */
 
 	if (f1 < 0 || f2 < 0 || f3 < 0) {
+		log_uwb_cycle(d1, d2, d3, f1, f2, f3, false);   /* log dropouts too */
+		/*
 		xil_printf("Summary MEDIAN(%d): invalid reading\r\n",
 				TRACK_MEDIAN_WINDOW);
+				*/
 		return;
 	}
-
+	/*
 	xil_printf("Summary MEDIAN(%d): A1=%d A2=%d A3=%d\r\n",
 			TRACK_MEDIAN_WINDOW, f1, f2, f3);
-
+	*/
 	/* Calculate horizontal position using filtered A1-A3 distances. */
 	bool insideCircle = print_tag_position(f1, f2, f3);
+	log_uwb_cycle(d1, d2, d3, f1, f2, f3, insideCircle);
+	if (tag_pos_valid && !insideCircle) {
+			/* user_side is the debounced direction (3 identical readings). */
+			//turnTowardUser(user_side);
+		}
 
-	if (insideCircle) {
-		memcpy(motor141->data, stopCommand, 8);
-		memcpy(motor142->data, stopCommand, 8);
+}
 
-		xil_printf("Inside %d cm circle: Sending zero speed\r\n", (int)STOP_RADIUS_CM);
-	} else {
-		memcpy(motor141->data, testSpeedCommand, 8);
-		memcpy(motor142->data, testSpeedCommand, 8);
 
-		xil_printf("Outside %d cm circle: Sending speed\r\n", (int)STOP_RADIUS_CM);
+typedef struct {
+	XIicPs *iic;
+	int16_t *accel;
+	int16_t *gyro;
+	int16_t ax_off, ay_off, az_off;
+	int16_t gx_off, gy_off, gz_off;
+	CAN_Message *m141;
+	CAN_Message *m142;
+} BalanceCtx;
+
+static XScuTimer Timer;
+static XScuGic   Gic;
+static BalanceCtx ctx;
+static volatile u32 isr_max_us = 0;   /* longest ISR run; must stay < BALANCE_PERIOD_MS */
+
+/* Runs every BALANCE_PERIOD_MS milliseconds, called by the timer interrupt (not by main). */
+static void BalanceISR(void *arg)
+{
+	XScuTimer *t = (XScuTimer *)arg;
+	XTime s, e;
+	u32 us;
+
+	if (!XScuTimer_IsExpired(t)) {
+		return;
 	}
+	XScuTimer_ClearInterruptStatus(t);
 
-	if (CAN_WaitTxReady()) {
-		CAN_SendMessage(&myCAN, *motor141, CAN_Tx0);
-	}
+	XTime_GetTime(&s);
+	balanceCheck(ctx.iic, ctx.accel, ctx.gyro,
+			ctx.ax_off, ctx.ay_off, ctx.az_off,
+			ctx.gx_off, ctx.gy_off, ctx.gz_off,
+			ctx.m141, ctx.m142);
+	XTime_GetTime(&e);
 
-	if (CAN_WaitTxReady()) {
-		CAN_SendMessage(&myCAN, *motor142, CAN_Tx0);
+	us = (u32)(((e - s) * 1000000ULL) / COUNTS_PER_SECOND);
+	if (us > isr_max_us) {
+		isr_max_us = us;
 	}
 }
+
+static int start_balance_timer(u32 period_ms)
+{
+	XScuTimer_Config *tc = XScuTimer_LookupConfig(XPAR_SCUTIMER_DEVICE_ID);
+	XScuGic_Config   *gc = XScuGic_LookupConfig(XPAR_SCUGIC_SINGLE_DEVICE_ID);
+
+	if (tc == NULL || gc == NULL) {
+		return XST_FAILURE;
+	}
+	XScuTimer_CfgInitialize(&Timer, tc, tc->BaseAddr);
+	XScuGic_CfgInitialize(&Gic, gc, gc->CpuBaseAddress);
+
+	Xil_ExceptionInit();
+	Xil_ExceptionRegisterHandler(XIL_EXCEPTION_ID_INT,
+			(Xil_ExceptionHandler)XScuGic_InterruptHandler, &Gic);
+	XScuGic_Connect(&Gic, XPAR_SCUTIMER_INTR,
+			(Xil_ExceptionHandler)BalanceISR, &Timer);
+	XScuGic_Enable(&Gic, XPAR_SCUTIMER_INTR);
+
+	/* Private timer runs at the same clock as COUNTS_PER_SECOND. */
+	XScuTimer_LoadTimer(&Timer, (COUNTS_PER_SECOND / 1000U) * period_ms - 1U);
+	XScuTimer_EnableAutoReload(&Timer);
+	XScuTimer_EnableInterrupt(&Timer);
+	Xil_ExceptionEnable();
+	XScuTimer_Start(&Timer);
+	return XST_SUCCESS;
+}
+
 
 int main(void)
 {
@@ -1101,16 +1489,23 @@ int main(void)
 
 	xil_printf("MPU configured\r\n");
 
+	if (init_continuous_logger("0:/data.txt") != 0) {
+		return -1;
+	}
+
 	int16_t accel[3];
 	int16_t gyro[3];
 
 	int16_t ax_off = 0, ay_off = 0, az_off = 0;
 	int16_t gx_off = 0, gy_off = 0, gz_off = 0;
 
+	/* Optional: a failed UWB log does not stop the robot. */
+	(void)init_uwb_logger("0:/uwb.txt");
+
 	CalibrateAccel(&Iic, &ax_off, &ay_off, &az_off);
 	CalibrateGyro(&Iic, &gx_off, &gy_off, &gz_off);
 
-	/*
+
 	int status;
 
 	status = reset_all_uwb_modules();
@@ -1141,7 +1536,7 @@ int main(void)
 		cleanup_platform();
 		return -1;
 	}
-	*/
+
 
 	//float pitch = 0.0f;
 	//float pitch_rate = 0.0f;
@@ -1231,7 +1626,7 @@ int main(void)
 
 	xil_printf("Readback = %lu\r\n",
 			(unsigned long)Xil_In32(PID_ANGLE));
-	xil_printf("BUILD Nov8 14:30\r\n");
+	xil_printf("delay 25ms, with offset, with filter\r\n");
 
 	Xil_Out32(PID_TARGET, (int32_t)(PITCH_SETPOINT));
 	Xil_Out32(PID_CONTROL, 0x02);
@@ -1241,27 +1636,36 @@ int main(void)
 	//return 0;
 
 	/* Start normal UWB tracking with empty median windows. */
-	//reset_tracking_filters();
-	//reset_position_filter();
+	reset_tracking_filters();
+	reset_position_filter();
+	reset_side_debounce();
 
+	/* Balance now runs from the timer interrupt. Main only does UWB. */
+	ctx.iic = &Iic;
+	ctx.accel = accel;
+	ctx.gyro = gyro;
+	ctx.ax_off = ax_off;
+	ctx.ay_off = ay_off;
+	ctx.az_off = az_off;
+	ctx.gx_off = gx_off;
+	ctx.gy_off = gy_off;
+	ctx.gz_off = gz_off;
+	ctx.m141 = &motor141;
+	ctx.m142 = &motor142;
+
+	if (start_balance_timer(BALANCE_PERIOD_MS) != XST_SUCCESS) {
+		xil_printf("Balance timer setup failed\r\n");
+		return XST_FAILURE;
+	}
 
 	while (1) {
-		//uwbCheck(&motor141, &motor142);
-
-
-		balanceCheck(
-				&Iic,
-				accel,
-				gyro,
-				ax_off,
-				ay_off,
-				az_off,
-				&motor141,
-				&motor142
-		);
-
-		//sleep(1);
+		uwbCheck(&motor141, &motor142);
+//		xil_printf("ISR max time: %u us\r\n", isr_max_us);
+		main_process_sd_logger();
 	}
+
+
+	//turnTest(&motor141, &motor142);
 
 	cleanup_platform();
 	return 0;
