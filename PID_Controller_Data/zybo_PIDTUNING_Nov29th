@@ -1,0 +1,5 @@
+
+MPU6050 + PID + CAN balance loop starting...
+I2C OK
+MPU configured
+ERROR: f_mount failed (3)
