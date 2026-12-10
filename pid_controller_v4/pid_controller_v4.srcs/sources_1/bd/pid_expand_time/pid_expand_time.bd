@@ -1,0 +1,610 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0xD3C8CDAF91A06985",
+      "device": "xc7z020clg400-1",
+      "gen_directory": "../../../../pid_controller_v4.gen/sources_1/bd/pid_expand_time",
+      "name": "pid_expand_time",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2021.1",
+      "validated": "true"
+    },
+    "design_tree": {
+      "k_math_0": "",
+      "prev_value_flip_flop_0": "",
+      "velocity_calculation_0": "",
+      "initial_math_0": "",
+      "term_calculation_0": ""
+    },
+    "ports": {
+      "sys_clk": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "pid_expand_time_clock_0",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "kp_in_0": {
+        "direction": "I",
+        "left": "11",
+        "right": "0"
+      },
+      "ki_in_0": {
+        "direction": "I",
+        "left": "11",
+        "right": "0"
+      },
+      "kd_in_0": {
+        "direction": "I",
+        "left": "11",
+        "right": "0"
+      },
+      "angle_0": {
+        "direction": "I",
+        "left": "31",
+        "right": "0"
+      },
+      "target_angle_0": {
+        "direction": "I",
+        "left": "31",
+        "right": "0"
+      },
+      "new_target_angle_available_0": {
+        "direction": "I"
+      },
+      "ps_ready_0": {
+        "direction": "I"
+      },
+      "output_velocity_0": {
+        "direction": "O",
+        "left": "31",
+        "right": "0"
+      },
+      "new_velocity_available_0": {
+        "direction": "O"
+      },
+      "timestamp_new_0": {
+        "direction": "I",
+        "left": "31",
+        "right": "0"
+      },
+      "p_term_0": {
+        "direction": "O",
+        "left": "31",
+        "right": "0"
+      },
+      "i_term_0": {
+        "direction": "O",
+        "left": "31",
+        "right": "0"
+      },
+      "d_term_0": {
+        "direction": "O",
+        "left": "31",
+        "right": "0"
+      }
+    },
+    "components": {
+      "k_math_0": {
+        "vlnv": "xilinx.com:module_ref:k_math:1.0",
+        "xci_name": "pid_expand_time_k_math_0_0",
+        "xci_path": "ip\\pid_expand_time_k_math_0_0\\pid_expand_time_k_math_0_0.xci",
+        "inst_hier_path": "k_math_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "k_math",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clock": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "pid_expand_time_clock_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "kp_in": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "ki_in": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "kd_in": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "kp_out": {
+            "direction": "O",
+            "left": "8",
+            "right": "0"
+          },
+          "ki_out": {
+            "direction": "O",
+            "left": "8",
+            "right": "0"
+          },
+          "kd_out": {
+            "direction": "O",
+            "left": "8",
+            "right": "0"
+          }
+        }
+      },
+      "prev_value_flip_flop_0": {
+        "vlnv": "xilinx.com:module_ref:prev_value_flip_flop:1.0",
+        "xci_name": "pid_expand_time_prev_value_flip_flop_0_0",
+        "xci_path": "ip\\pid_expand_time_prev_value_flip_flop_0_0\\pid_expand_time_prev_value_flip_flop_0_0.xci",
+        "inst_hier_path": "prev_value_flip_flop_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "prev_value_flip_flop",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clock": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "pid_expand_time_clock_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "new_target_angle_available": {
+            "direction": "I"
+          },
+          "error_in": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "integral_in": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "timestamp_in": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "error_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "integral_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "timestamp_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "velocity_calculation_0": {
+        "vlnv": "xilinx.com:module_ref:velocity_calculation:1.0",
+        "xci_name": "pid_expand_time_velocity_calculation_0_0",
+        "xci_path": "ip\\pid_expand_time_velocity_calculation_0_0\\pid_expand_time_velocity_calculation_0_0.xci",
+        "inst_hier_path": "velocity_calculation_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "velocity_calculation",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clock": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "pid_expand_time_clock_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "ps_ready": {
+            "direction": "I"
+          },
+          "p_term": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "i_term": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "d_term": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "output_velocity": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "new_velocity_available": {
+            "direction": "O"
+          }
+        }
+      },
+      "initial_math_0": {
+        "vlnv": "xilinx.com:module_ref:initial_math:1.0",
+        "xci_name": "pid_expand_time_initial_math_0_0",
+        "xci_path": "ip\\pid_expand_time_initial_math_0_0\\pid_expand_time_initial_math_0_0.xci",
+        "inst_hier_path": "initial_math_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "initial_math",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clock": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "pid_expand_time_clock_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "angle": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "target_angle": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "new_target_angle_available": {
+            "direction": "I"
+          },
+          "ps_ready_in": {
+            "direction": "I"
+          },
+          "timestamp_new": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "error_in": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "integral_in": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "timestamp_in": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "ps_ready_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "angle_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "error_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "integral_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "derivative_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "timestamp_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "term_calculation_0": {
+        "vlnv": "xilinx.com:module_ref:term_calculation:1.0",
+        "xci_name": "pid_expand_time_term_calculation_0_0",
+        "xci_path": "ip\\pid_expand_time_term_calculation_0_0\\pid_expand_time_term_calculation_0_0.xci",
+        "inst_hier_path": "term_calculation_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "term_calculation",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clock": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "pid_expand_time_clock_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "ps_ready_in": {
+            "direction": "I"
+          },
+          "angle": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "error": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "integral": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "derivative": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "kp": {
+            "direction": "I",
+            "left": "8",
+            "right": "0"
+          },
+          "ki": {
+            "direction": "I",
+            "left": "8",
+            "right": "0"
+          },
+          "kd": {
+            "direction": "I",
+            "left": "8",
+            "right": "0"
+          },
+          "ps_ready_out": {
+            "direction": "O"
+          },
+          "p_term": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "i_term": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "d_term": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      }
+    },
+    "nets": {
+      "angle_0_1": {
+        "ports": [
+          "angle_0",
+          "initial_math_0/angle"
+        ]
+      },
+      "clock_0_1": {
+        "ports": [
+          "sys_clk",
+          "k_math_0/clock",
+          "prev_value_flip_flop_0/clock",
+          "velocity_calculation_0/clock",
+          "initial_math_0/clock",
+          "term_calculation_0/clock"
+        ]
+      },
+      "initial_math_0_angle_out": {
+        "ports": [
+          "initial_math_0/angle_out",
+          "term_calculation_0/angle"
+        ]
+      },
+      "initial_math_0_derivative_out": {
+        "ports": [
+          "initial_math_0/derivative_out",
+          "term_calculation_0/derivative"
+        ]
+      },
+      "initial_math_0_error_out": {
+        "ports": [
+          "initial_math_0/error_out",
+          "prev_value_flip_flop_0/error_in",
+          "term_calculation_0/error"
+        ]
+      },
+      "initial_math_0_integral_out": {
+        "ports": [
+          "initial_math_0/integral_out",
+          "prev_value_flip_flop_0/integral_in",
+          "term_calculation_0/integral"
+        ]
+      },
+      "initial_math_0_ps_ready_out": {
+        "ports": [
+          "initial_math_0/ps_ready_out",
+          "term_calculation_0/ps_ready_in"
+        ]
+      },
+      "initial_math_0_timestamp_out": {
+        "ports": [
+          "initial_math_0/timestamp_out",
+          "prev_value_flip_flop_0/timestamp_in"
+        ]
+      },
+      "k_math_0_kd_out": {
+        "ports": [
+          "k_math_0/kd_out",
+          "term_calculation_0/kd"
+        ]
+      },
+      "k_math_0_ki_out": {
+        "ports": [
+          "k_math_0/ki_out",
+          "term_calculation_0/ki"
+        ]
+      },
+      "k_math_0_kp_out": {
+        "ports": [
+          "k_math_0/kp_out",
+          "term_calculation_0/kp"
+        ]
+      },
+      "kd_in_0_1": {
+        "ports": [
+          "kd_in_0",
+          "k_math_0/kd_in"
+        ]
+      },
+      "ki_in_0_1": {
+        "ports": [
+          "ki_in_0",
+          "k_math_0/ki_in"
+        ]
+      },
+      "kp_in_0_1": {
+        "ports": [
+          "kp_in_0",
+          "k_math_0/kp_in"
+        ]
+      },
+      "new_target_angle_available_0_1": {
+        "ports": [
+          "new_target_angle_available_0",
+          "prev_value_flip_flop_0/new_target_angle_available",
+          "initial_math_0/new_target_angle_available"
+        ]
+      },
+      "prev_value_flip_flop_0_error_out": {
+        "ports": [
+          "prev_value_flip_flop_0/error_out",
+          "initial_math_0/error_in"
+        ]
+      },
+      "prev_value_flip_flop_0_integral_out": {
+        "ports": [
+          "prev_value_flip_flop_0/integral_out",
+          "initial_math_0/integral_in"
+        ]
+      },
+      "prev_value_flip_flop_0_timestamp_out": {
+        "ports": [
+          "prev_value_flip_flop_0/timestamp_out",
+          "initial_math_0/timestamp_in"
+        ]
+      },
+      "ps_ready_in_0_1": {
+        "ports": [
+          "ps_ready_0",
+          "initial_math_0/ps_ready_in"
+        ]
+      },
+      "target_angle_0_1": {
+        "ports": [
+          "target_angle_0",
+          "initial_math_0/target_angle"
+        ]
+      },
+      "term_calculation_0_d_term": {
+        "ports": [
+          "term_calculation_0/d_term",
+          "d_term_0",
+          "velocity_calculation_0/d_term"
+        ]
+      },
+      "term_calculation_0_i_term": {
+        "ports": [
+          "term_calculation_0/i_term",
+          "i_term_0",
+          "velocity_calculation_0/i_term"
+        ]
+      },
+      "term_calculation_0_p_term": {
+        "ports": [
+          "term_calculation_0/p_term",
+          "p_term_0",
+          "velocity_calculation_0/p_term"
+        ]
+      },
+      "term_calculation_0_ps_ready_out": {
+        "ports": [
+          "term_calculation_0/ps_ready_out",
+          "velocity_calculation_0/ps_ready"
+        ]
+      },
+      "timestamp_new_0_1": {
+        "ports": [
+          "timestamp_new_0",
+          "initial_math_0/timestamp_new"
+        ]
+      },
+      "velocity_calculation_0_new_velocity_available": {
+        "ports": [
+          "velocity_calculation_0/new_velocity_available",
+          "new_velocity_available_0"
+        ]
+      },
+      "velocity_calculation_0_output_velocity": {
+        "ports": [
+          "velocity_calculation_0/output_velocity",
+          "output_velocity_0"
+        ]
+      }
+    }
+  }
+}

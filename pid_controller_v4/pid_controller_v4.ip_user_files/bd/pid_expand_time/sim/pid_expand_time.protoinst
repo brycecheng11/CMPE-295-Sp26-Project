@@ -1,0 +1,9 @@
+{
+	"version": "1.0",
+	"modules": {
+		"pid_expand_time": {
+			"proto_instances": {
+			}
+		}
+	}
+}
