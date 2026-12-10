@@ -1,0 +1,58 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.898346",
+   "Default View_TopLeft":"-179,-157",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS
+#  -string -flagsOSRD
+preplace port port-id_sys_clk -pg 1 -lvl 0 -x -10 -y 80 -defaultsOSRD
+preplace port port-id_new_target_angle_available_0 -pg 1 -lvl 0 -x -10 -y 100 -defaultsOSRD
+preplace port port-id_ps_ready_0 -pg 1 -lvl 0 -x -10 -y 270 -defaultsOSRD
+preplace port port-id_new_velocity_available_0 -pg 1 -lvl 5 -x 1680 -y 400 -defaultsOSRD
+preplace portBus kp_in_0 -pg 1 -lvl 0 -x -10 -y 520 -defaultsOSRD
+preplace portBus ki_in_0 -pg 1 -lvl 0 -x -10 -y 540 -defaultsOSRD
+preplace portBus kd_in_0 -pg 1 -lvl 0 -x -10 -y 560 -defaultsOSRD
+preplace portBus angle_0 -pg 1 -lvl 0 -x -10 -y 20 -defaultsOSRD
+preplace portBus target_angle_0 -pg 1 -lvl 0 -x -10 -y 230 -defaultsOSRD
+preplace portBus output_velocity_0 -pg 1 -lvl 5 -x 1680 -y 380 -defaultsOSRD
+preplace portBus timestamp_new_0 -pg 1 -lvl 0 -x -10 -y 290 -defaultsOSRD
+preplace portBus p_term_0 -pg 1 -lvl 5 -x 1680 -y 530 -defaultsOSRD
+preplace portBus i_term_0 -pg 1 -lvl 5 -x 1680 -y 510 -defaultsOSRD
+preplace portBus d_term_0 -pg 1 -lvl 5 -x 1680 -y 490 -defaultsOSRD
+preplace inst k_math_0 -pg 1 -lvl 2 -x 730 -y 530 -defaultsOSRD
+preplace inst prev_value_flip_flop_0 -pg 1 -lvl 1 -x 260 -y 120 -defaultsOSRD
+preplace inst velocity_calculation_0 -pg 1 -lvl 4 -x 1490 -y 390 -defaultsOSRD
+preplace inst initial_math_0 -pg 1 -lvl 2 -x 730 -y 270 -defaultsOSRD
+preplace inst term_calculation_0 -pg 1 -lvl 3 -x 1140 -y 480 -defaultsOSRD
+preplace netloc angle_0_1 1 0 2 40J 220 480J
+preplace netloc clock_0_1 1 0 4 30 260 500 410 950 340 1280
+preplace netloc initial_math_0_derivative_out 1 2 1 940 300n
+preplace netloc initial_math_0_error_out 1 0 3 50 10 NJ 10 990
+preplace netloc initial_math_0_integral_out 1 0 3 60 20 NJ 20 970
+preplace netloc initial_math_0_ps_ready_out 1 2 1 980 220n
+preplace netloc initial_math_0_timestamp_out 1 0 3 60 230 470J 130 930
+preplace netloc k_math_0_kd_out 1 2 1 960 550n
+preplace netloc k_math_0_ki_out 1 2 1 960 530n
+preplace netloc k_math_0_kp_out 1 2 1 960 510n
+preplace netloc kd_in_0_1 1 0 2 NJ 560 NJ
+preplace netloc ki_in_0_1 1 0 2 NJ 540 NJ
+preplace netloc kp_in_0_1 1 0 2 NJ 520 NJ
+preplace netloc new_target_angle_available_0_1 1 0 2 20 250 NJ
+preplace netloc prev_value_flip_flop_0_error_out 1 1 1 510 100n
+preplace netloc prev_value_flip_flop_0_integral_out 1 1 1 490 120n
+preplace netloc prev_value_flip_flop_0_timestamp_out 1 1 1 460 140n
+preplace netloc ps_ready_in_0_1 1 0 2 NJ 270 NJ
+preplace netloc target_angle_0_1 1 0 2 10J 240 520J
+preplace netloc term_calculation_0_d_term 1 3 2 1310 490 NJ
+preplace netloc term_calculation_0_i_term 1 3 2 1300 510 NJ
+preplace netloc term_calculation_0_p_term 1 3 2 1290 530 NJ
+preplace netloc term_calculation_0_ps_ready_out 1 3 1 1280 370n
+preplace netloc timestamp_new_0_1 1 0 2 NJ 290 NJ
+preplace netloc velocity_calculation_0_new_velocity_available 1 4 1 NJ 400
+preplace netloc velocity_calculation_0_output_velocity 1 4 1 NJ 380
+preplace netloc initial_math_0_angle_out 1 2 1 960 240n
+levelinfo -pg 1 -10 260 730 1140 1490 1680
+pagesize -pg 1 -db -bbox -sgen -260 0 1900 620
+"
+}
+0

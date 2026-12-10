@@ -1,0 +1,239 @@
+
+*** Running vivado
+    with args -log pid_expand_time_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source pid_expand_time_wrapper.tcl
+
+
+
+****** Vivado v2021.1 (64-bit)
+  **** SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
+  **** IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+    ** Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+
+source pid_expand_time_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2021.1/data/ip'.
+add_files: Time (s): cpu = 00:00:00 ; elapsed = 00:00:06 . Memory (MB): peak = 1274.613 ; gain = 0.000
+Command: synth_design -top pid_expand_time_wrapper -part xc7z020clg400-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 19104
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1274.613 ; gain = 0.000
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'pid_expand_time_wrapper' [C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.gen/sources_1/bd/pid_expand_time/hdl/pid_expand_time_wrapper.v:12]
+INFO: [Synth 8-6157] synthesizing module 'pid_expand_time' [c:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.gen/sources_1/bd/pid_expand_time/synth/pid_expand_time.v:13]
+INFO: [Synth 8-6157] synthesizing module 'pid_expand_time_initial_math_0_0' [C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/synth_1/.Xil/Vivado-23584-Dell-XPS/realtime/pid_expand_time_initial_math_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'pid_expand_time_initial_math_0_0' (1#1) [C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/synth_1/.Xil/Vivado-23584-Dell-XPS/realtime/pid_expand_time_initial_math_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'pid_expand_time_k_math_0_0' [C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/synth_1/.Xil/Vivado-23584-Dell-XPS/realtime/pid_expand_time_k_math_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'pid_expand_time_k_math_0_0' (2#1) [C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/synth_1/.Xil/Vivado-23584-Dell-XPS/realtime/pid_expand_time_k_math_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'pid_expand_time_prev_value_flip_flop_0_0' [C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/synth_1/.Xil/Vivado-23584-Dell-XPS/realtime/pid_expand_time_prev_value_flip_flop_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'pid_expand_time_prev_value_flip_flop_0_0' (3#1) [C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/synth_1/.Xil/Vivado-23584-Dell-XPS/realtime/pid_expand_time_prev_value_flip_flop_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'pid_expand_time_term_calculation_0_0' [C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/synth_1/.Xil/Vivado-23584-Dell-XPS/realtime/pid_expand_time_term_calculation_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'pid_expand_time_term_calculation_0_0' (4#1) [C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/synth_1/.Xil/Vivado-23584-Dell-XPS/realtime/pid_expand_time_term_calculation_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'pid_expand_time_velocity_calculation_0_0' [C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/synth_1/.Xil/Vivado-23584-Dell-XPS/realtime/pid_expand_time_velocity_calculation_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'pid_expand_time_velocity_calculation_0_0' (5#1) [C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/synth_1/.Xil/Vivado-23584-Dell-XPS/realtime/pid_expand_time_velocity_calculation_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'pid_expand_time' (6#1) [c:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.gen/sources_1/bd/pid_expand_time/synth/pid_expand_time.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'pid_expand_time_wrapper' (7#1) [C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.gen/sources_1/bd/pid_expand_time/hdl/pid_expand_time_wrapper.v:12]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1274.613 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1274.613 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1274.613 ; gain = 0.000
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 1274.613 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.gen/sources_1/bd/pid_expand_time/ip/pid_expand_time_k_math_0_0/pid_expand_time_k_math_0_0/pid_expand_time_k_math_0_0_in_context.xdc] for cell 'pid_expand_time_i/k_math_0'
+Finished Parsing XDC File [c:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.gen/sources_1/bd/pid_expand_time/ip/pid_expand_time_k_math_0_0/pid_expand_time_k_math_0_0/pid_expand_time_k_math_0_0_in_context.xdc] for cell 'pid_expand_time_i/k_math_0'
+Parsing XDC File [c:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.gen/sources_1/bd/pid_expand_time/ip/pid_expand_time_prev_value_flip_flop_0_0/pid_expand_time_prev_value_flip_flop_0_0/pid_expand_time_prev_value_flip_flop_0_0_in_context.xdc] for cell 'pid_expand_time_i/prev_value_flip_flop_0'
+Finished Parsing XDC File [c:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.gen/sources_1/bd/pid_expand_time/ip/pid_expand_time_prev_value_flip_flop_0_0/pid_expand_time_prev_value_flip_flop_0_0/pid_expand_time_prev_value_flip_flop_0_0_in_context.xdc] for cell 'pid_expand_time_i/prev_value_flip_flop_0'
+Parsing XDC File [c:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.gen/sources_1/bd/pid_expand_time/ip/pid_expand_time_velocity_calculation_0_0/pid_expand_time_velocity_calculation_0_0/pid_expand_time_velocity_calculation_0_0_in_context.xdc] for cell 'pid_expand_time_i/velocity_calculation_0'
+Finished Parsing XDC File [c:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.gen/sources_1/bd/pid_expand_time/ip/pid_expand_time_velocity_calculation_0_0/pid_expand_time_velocity_calculation_0_0/pid_expand_time_velocity_calculation_0_0_in_context.xdc] for cell 'pid_expand_time_i/velocity_calculation_0'
+Parsing XDC File [c:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.gen/sources_1/bd/pid_expand_time/ip/pid_expand_time_initial_math_0_0/pid_expand_time_initial_math_0_0/pid_expand_time_initial_math_0_0_in_context.xdc] for cell 'pid_expand_time_i/initial_math_0'
+Finished Parsing XDC File [c:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.gen/sources_1/bd/pid_expand_time/ip/pid_expand_time_initial_math_0_0/pid_expand_time_initial_math_0_0/pid_expand_time_initial_math_0_0_in_context.xdc] for cell 'pid_expand_time_i/initial_math_0'
+Parsing XDC File [c:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.gen/sources_1/bd/pid_expand_time/ip/pid_expand_time_term_calculation_0_0/pid_expand_time_term_calculation_0_0/pid_expand_time_term_calculation_0_0_in_context.xdc] for cell 'pid_expand_time_i/term_calculation_0'
+Finished Parsing XDC File [c:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.gen/sources_1/bd/pid_expand_time/ip/pid_expand_time_term_calculation_0_0/pid_expand_time_term_calculation_0_0/pid_expand_time_term_calculation_0_0_in_context.xdc] for cell 'pid_expand_time_i/term_calculation_0'
+Parsing XDC File [C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1274.613 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1274.613 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1274.613 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1274.613 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property KEEP_HIERARCHY = SOFT for pid_expand_time_i. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for pid_expand_time_i/k_math_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for pid_expand_time_i/prev_value_flip_flop_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for pid_expand_time_i/velocity_calculation_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for pid_expand_time_i/initial_math_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for pid_expand_time_i/term_calculation_0. (constraint file  auto generated constraint).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1274.613 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1274.613 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 1274.613 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 1274.613 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 1274.613 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 1293.520 ; gain = 18.906
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 1298.281 ; gain = 23.668
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 1298.281 ; gain = 23.668
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 1298.281 ; gain = 23.668
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 1298.281 ; gain = 23.668
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 1298.281 ; gain = 23.668
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 1298.281 ; gain = 23.668
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+-----------------------------------------+----------+
+|      |BlackBox name                            |Instances |
++------+-----------------------------------------+----------+
+|1     |pid_expand_time_initial_math_0_0         |         1|
+|2     |pid_expand_time_k_math_0_0               |         1|
+|3     |pid_expand_time_prev_value_flip_flop_0_0 |         1|
+|4     |pid_expand_time_term_calculation_0_0     |         1|
+|5     |pid_expand_time_velocity_calculation_0_0 |         1|
++------+-----------------------------------------+----------+
+
+Report Cell Usage: 
++------+---------------------------------------+------+
+|      |Cell                                   |Count |
++------+---------------------------------------+------+
+|1     |pid_expand_time_initial_math_0         |     1|
+|2     |pid_expand_time_k_math_0               |     1|
+|3     |pid_expand_time_prev_value_flip_flop_0 |     1|
+|4     |pid_expand_time_term_calculation_0     |     1|
+|5     |pid_expand_time_velocity_calculation_0 |     1|
+|6     |IBUF                                   |   135|
+|7     |OBUF                                   |   129|
++------+---------------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 1298.281 ; gain = 23.668
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:15 ; elapsed = 00:00:21 . Memory (MB): peak = 1298.281 ; gain = 23.668
+Synthesis Optimization Complete : Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 1298.281 ; gain = 23.668
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 1311.355 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1327.359 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete, checksum: e8ad62c1
+INFO: [Common 17-83] Releasing license: Synthesis
+29 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 1327.359 ; gain = 52.746
+INFO: [Common 17-1381] The checkpoint 'C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/synth_1/pid_expand_time_wrapper.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file pid_expand_time_wrapper_utilization_synth.rpt -pb pid_expand_time_wrapper_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Nov 24 13:04:07 2026...

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<Runs Version="1" Minor="0">
+	<Run Id="pid_expand_time_prev_value_flip_flop_0_0_synth_1" LaunchDir="C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/pid_expand_time_prev_value_flip_flop_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="pid_expand_time_velocity_calculation_0_0_synth_1" LaunchDir="C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/pid_expand_time_velocity_calculation_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="pid_expand_time_term_calculation_0_0_synth_1" LaunchDir="C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/pid_expand_time_term_calculation_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="pid_expand_time_initial_math_0_0_synth_1" LaunchDir="C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/pid_expand_time_initial_math_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="pid_expand_time_k_math_0_0_synth_1" LaunchDir="C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/pid_expand_time_k_math_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="synth_1" LaunchDir="C:/Xilinx/Projects/pid_controller_v4/pid_controller_v4.runs/synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado">
+		<Parent Id="pid_expand_time_prev_value_flip_flop_0_0_synth_1"/>
+		<Parent Id="pid_expand_time_velocity_calculation_0_0_synth_1"/>
+		<Parent Id="pid_expand_time_term_calculation_0_0_synth_1"/>
+		<Parent Id="pid_expand_time_initial_math_0_0_synth_1"/>
+		<Parent Id="pid_expand_time_k_math_0_0_synth_1"/>
+	</Run>
+	<Parameters>
+		<Parameter Name="runs.monitorLSFJobs" Val="true" Type="bool"/>
+		<Parameter Name="runs.enableClusterConf" Val="true" Type="bool"/>
+	</Parameters>
+</Runs>
+

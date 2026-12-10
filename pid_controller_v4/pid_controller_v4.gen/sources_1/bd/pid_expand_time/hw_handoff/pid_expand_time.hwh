@@ -1,0 +1,394 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Nov 24 13:01:23 2026" VIVADOVERSION="2021.1">
+
+  <SYSTEMINFO ARCH="zynq" BOARD="digilentinc.com:zybo-z7-20:part0:1.2" DEVICE="7z020" NAME="pid_expand_time" PACKAGE="clg400" SPEEDGRADE="-1"/>
+
+  <EXTERNALPORTS>
+    <PORT CLKFREQUENCY="100000000" DIR="I" NAME="sys_clk" SIGIS="clk" SIGNAME="External_Ports_sys_clk">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="k_math_0" PORT="clock"/>
+        <CONNECTION INSTANCE="prev_value_flip_flop_0" PORT="clock"/>
+        <CONNECTION INSTANCE="velocity_calculation_0" PORT="clock"/>
+        <CONNECTION INSTANCE="initial_math_0" PORT="clock"/>
+        <CONNECTION INSTANCE="term_calculation_0" PORT="clock"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" LEFT="11" NAME="kp_in_0" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_kp_in_0">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="k_math_0" PORT="kp_in"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" LEFT="11" NAME="ki_in_0" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_ki_in_0">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="k_math_0" PORT="ki_in"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" LEFT="11" NAME="kd_in_0" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_kd_in_0">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="k_math_0" PORT="kd_in"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" LEFT="31" NAME="angle_0" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_angle_0">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="initial_math_0" PORT="angle"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" LEFT="31" NAME="target_angle_0" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_target_angle_0">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="initial_math_0" PORT="target_angle"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="new_target_angle_available_0" SIGIS="undef" SIGNAME="External_Ports_new_target_angle_available_0">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="prev_value_flip_flop_0" PORT="new_target_angle_available"/>
+        <CONNECTION INSTANCE="initial_math_0" PORT="new_target_angle_available"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="ps_ready_0" SIGIS="undef" SIGNAME="External_Ports_ps_ready_0">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="initial_math_0" PORT="ps_ready_in"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="31" NAME="output_velocity_0" RIGHT="0" SIGIS="undef" SIGNAME="velocity_calculation_0_output_velocity">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="velocity_calculation_0" PORT="output_velocity"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="new_velocity_available_0" SIGIS="undef" SIGNAME="velocity_calculation_0_new_velocity_available">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="velocity_calculation_0" PORT="new_velocity_available"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" LEFT="31" NAME="timestamp_new_0" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_timestamp_new_0">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="initial_math_0" PORT="timestamp_new"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="31" NAME="p_term_0" RIGHT="0" SIGIS="undef" SIGNAME="term_calculation_0_p_term">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="term_calculation_0" PORT="p_term"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="31" NAME="i_term_0" RIGHT="0" SIGIS="undef" SIGNAME="term_calculation_0_i_term">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="term_calculation_0" PORT="i_term"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="31" NAME="d_term_0" RIGHT="0" SIGIS="undef" SIGNAME="term_calculation_0_d_term">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="term_calculation_0" PORT="d_term"/>
+      </CONNECTIONS>
+    </PORT>
+  </EXTERNALPORTS>
+
+  <EXTERNALINTERFACES/>
+
+  <MODULES>
+    <MODULE COREREVISION="1" FULLNAME="/initial_math_0" HWVERSION="1.0" INSTANCE="initial_math_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="initial_math" VLNV="xilinx.com:module_ref:initial_math:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="pid_expand_time_initial_math_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clock" SIGIS="clk" SIGNAME="External_Ports_sys_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="sys_clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="angle" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_angle_0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="angle_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="target_angle" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_target_angle_0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="target_angle_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="new_target_angle_available" SIGIS="undef" SIGNAME="External_Ports_new_target_angle_available_0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="new_target_angle_available_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="ps_ready_in" SIGIS="undef" SIGNAME="External_Ports_ps_ready_0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="ps_ready_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="timestamp_new" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_timestamp_new_0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="timestamp_new_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="error_in" RIGHT="0" SIGIS="undef" SIGNAME="prev_value_flip_flop_0_error_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="prev_value_flip_flop_0" PORT="error_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="integral_in" RIGHT="0" SIGIS="undef" SIGNAME="prev_value_flip_flop_0_integral_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="prev_value_flip_flop_0" PORT="integral_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="timestamp_in" RIGHT="0" SIGIS="undef" SIGNAME="prev_value_flip_flop_0_timestamp_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="prev_value_flip_flop_0" PORT="timestamp_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="ps_ready_out" RIGHT="0" SIGIS="undef" SIGNAME="initial_math_0_ps_ready_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="term_calculation_0" PORT="ps_ready_in"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="angle_out" RIGHT="0" SIGIS="undef" SIGNAME="initial_math_0_angle_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="term_calculation_0" PORT="angle"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="error_out" RIGHT="0" SIGIS="undef" SIGNAME="initial_math_0_error_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="prev_value_flip_flop_0" PORT="error_in"/>
+            <CONNECTION INSTANCE="term_calculation_0" PORT="error"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="integral_out" RIGHT="0" SIGIS="undef" SIGNAME="initial_math_0_integral_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="prev_value_flip_flop_0" PORT="integral_in"/>
+            <CONNECTION INSTANCE="term_calculation_0" PORT="integral"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="derivative_out" RIGHT="0" SIGIS="undef" SIGNAME="initial_math_0_derivative_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="term_calculation_0" PORT="derivative"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="timestamp_out" RIGHT="0" SIGIS="undef" SIGNAME="initial_math_0_timestamp_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="prev_value_flip_flop_0" PORT="timestamp_in"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/k_math_0" HWVERSION="1.0" INSTANCE="k_math_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="k_math" VLNV="xilinx.com:module_ref:k_math:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="pid_expand_time_k_math_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clock" SIGIS="clk" SIGNAME="External_Ports_sys_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="sys_clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="11" NAME="kp_in" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_kp_in_0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="kp_in_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="11" NAME="ki_in" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_ki_in_0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="ki_in_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="11" NAME="kd_in" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_kd_in_0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="kd_in_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="8" NAME="kp_out" RIGHT="0" SIGIS="undef" SIGNAME="k_math_0_kp_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="term_calculation_0" PORT="kp"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="8" NAME="ki_out" RIGHT="0" SIGIS="undef" SIGNAME="k_math_0_ki_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="term_calculation_0" PORT="ki"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="8" NAME="kd_out" RIGHT="0" SIGIS="undef" SIGNAME="k_math_0_kd_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="term_calculation_0" PORT="kd"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/prev_value_flip_flop_0" HWVERSION="1.0" INSTANCE="prev_value_flip_flop_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="prev_value_flip_flop" VLNV="xilinx.com:module_ref:prev_value_flip_flop:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="pid_expand_time_prev_value_flip_flop_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clock" SIGIS="clk" SIGNAME="External_Ports_sys_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="sys_clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="new_target_angle_available" SIGIS="undef" SIGNAME="External_Ports_new_target_angle_available_0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="new_target_angle_available_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="error_in" RIGHT="0" SIGIS="undef" SIGNAME="initial_math_0_error_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="initial_math_0" PORT="error_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="integral_in" RIGHT="0" SIGIS="undef" SIGNAME="initial_math_0_integral_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="initial_math_0" PORT="integral_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="timestamp_in" RIGHT="0" SIGIS="undef" SIGNAME="initial_math_0_timestamp_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="initial_math_0" PORT="timestamp_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="error_out" RIGHT="0" SIGIS="undef" SIGNAME="prev_value_flip_flop_0_error_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="initial_math_0" PORT="error_in"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="integral_out" RIGHT="0" SIGIS="undef" SIGNAME="prev_value_flip_flop_0_integral_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="initial_math_0" PORT="integral_in"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="timestamp_out" RIGHT="0" SIGIS="undef" SIGNAME="prev_value_flip_flop_0_timestamp_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="initial_math_0" PORT="timestamp_in"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/term_calculation_0" HWVERSION="1.0" INSTANCE="term_calculation_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="term_calculation" VLNV="xilinx.com:module_ref:term_calculation:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="pid_expand_time_term_calculation_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clock" SIGIS="clk" SIGNAME="External_Ports_sys_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="sys_clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="ps_ready_in" SIGIS="undef" SIGNAME="initial_math_0_ps_ready_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="initial_math_0" PORT="ps_ready_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="angle" RIGHT="0" SIGIS="undef" SIGNAME="initial_math_0_angle_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="initial_math_0" PORT="angle_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="error" RIGHT="0" SIGIS="undef" SIGNAME="initial_math_0_error_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="initial_math_0" PORT="error_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="integral" RIGHT="0" SIGIS="undef" SIGNAME="initial_math_0_integral_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="initial_math_0" PORT="integral_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="derivative" RIGHT="0" SIGIS="undef" SIGNAME="initial_math_0_derivative_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="initial_math_0" PORT="derivative_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="8" NAME="kp" RIGHT="0" SIGIS="undef" SIGNAME="k_math_0_kp_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="k_math_0" PORT="kp_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="8" NAME="ki" RIGHT="0" SIGIS="undef" SIGNAME="k_math_0_ki_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="k_math_0" PORT="ki_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="8" NAME="kd" RIGHT="0" SIGIS="undef" SIGNAME="k_math_0_kd_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="k_math_0" PORT="kd_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="ps_ready_out" SIGIS="undef" SIGNAME="term_calculation_0_ps_ready_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="velocity_calculation_0" PORT="ps_ready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="p_term" RIGHT="0" SIGIS="undef" SIGNAME="term_calculation_0_p_term">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="p_term_0"/>
+            <CONNECTION INSTANCE="velocity_calculation_0" PORT="p_term"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="i_term" RIGHT="0" SIGIS="undef" SIGNAME="term_calculation_0_i_term">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="i_term_0"/>
+            <CONNECTION INSTANCE="velocity_calculation_0" PORT="i_term"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="d_term" RIGHT="0" SIGIS="undef" SIGNAME="term_calculation_0_d_term">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="d_term_0"/>
+            <CONNECTION INSTANCE="velocity_calculation_0" PORT="d_term"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/velocity_calculation_0" HWVERSION="1.0" INSTANCE="velocity_calculation_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="velocity_calculation" VLNV="xilinx.com:module_ref:velocity_calculation:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="pid_expand_time_velocity_calculation_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clock" SIGIS="clk" SIGNAME="External_Ports_sys_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="sys_clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="ps_ready" SIGIS="undef" SIGNAME="term_calculation_0_ps_ready_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="term_calculation_0" PORT="ps_ready_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="p_term" RIGHT="0" SIGIS="undef" SIGNAME="term_calculation_0_p_term">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="term_calculation_0" PORT="p_term"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="i_term" RIGHT="0" SIGIS="undef" SIGNAME="term_calculation_0_i_term">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="term_calculation_0" PORT="i_term"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="d_term" RIGHT="0" SIGIS="undef" SIGNAME="term_calculation_0_d_term">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="term_calculation_0" PORT="d_term"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="output_velocity" RIGHT="0" SIGIS="undef" SIGNAME="velocity_calculation_0_output_velocity">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="output_velocity_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="new_velocity_available" SIGIS="undef" SIGNAME="velocity_calculation_0_new_velocity_available">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="new_velocity_available_0"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+  </MODULES>
+
+</EDKSYSTEM>

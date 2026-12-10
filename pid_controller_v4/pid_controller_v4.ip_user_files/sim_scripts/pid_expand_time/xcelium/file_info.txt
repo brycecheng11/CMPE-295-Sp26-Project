@@ -1,0 +1,7 @@
+pid_expand_time_k_math_0_0.v,verilog,xil_defaultlib,../../../bd/pid_expand_time/ip/pid_expand_time_k_math_0_0/sim/pid_expand_time_k_math_0_0.v,
+pid_expand_time_prev_value_flip_flop_0_0.v,verilog,xil_defaultlib,../../../bd/pid_expand_time/ip/pid_expand_time_prev_value_flip_flop_0_0/sim/pid_expand_time_prev_value_flip_flop_0_0.v,
+pid_expand_time_term_calculation_0_0.v,verilog,xil_defaultlib,../../../bd/pid_expand_time/ip/pid_expand_time_term_calculation_0_0/sim/pid_expand_time_term_calculation_0_0.v,
+pid_expand_time_velocity_calculation_0_0.v,verilog,xil_defaultlib,../../../bd/pid_expand_time/ip/pid_expand_time_velocity_calculation_0_0/sim/pid_expand_time_velocity_calculation_0_0.v,
+pid_expand_time_initial_math_0_0.v,verilog,xil_defaultlib,../../../bd/pid_expand_time/ip/pid_expand_time_initial_math_0_0/sim/pid_expand_time_initial_math_0_0.v,
+pid_expand_time.v,verilog,xil_defaultlib,../../../bd/pid_expand_time/sim/pid_expand_time.v,
+glbl.v,Verilog,xil_defaultlib,glbl.v
